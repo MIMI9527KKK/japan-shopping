@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🇯🇵 日本旅遊 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #e8a0a0;
+  --pink-light: #f9e8e8;
+  --pink-dark: #c97070;
+  --green: #7aab8a;
+  --green-light: #e8f4ec;
+  --gold: #c9a84c;
+  --gold-light: #f8f0dc;
+  --blue: #6a8fc4;
+  --blue-light: #e4edf8;
+  --purple: #9a7ec8;
+  --bg: #fdf8f5;
+  --text: #3a2e2e;
+  --text-light: #8a7070;
+  --card: #ffffff;
+  --shadow: 0 2px 16px rgba(180,120,120,0.10);
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #c97070 0%, #e8a0a0 50%, #c9a84c 100%);
+  color: white; padding: 22px 20px 16px; text-align: center;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(180,100,100,0.25);
+}
+header h1 { font-family: 'Playfair Display', serif; font-size: 1.7rem; letter-spacing: 2px; margin-bottom: 3px; }
+header p { font-size: 0.82rem; opacity: 0.9; }
+.prog-bar { background: rgba(255,255,255,0.3); height: 5px; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.prog-fill { height: 100%; background: white; border-radius: 3px; transition: width 0.4s; }
+.prog-text { font-size: 0.75rem; opacity: 0.85; margin-top: 4px; }
+
+/* MAIN TABS */
+.main-tabs {
+  display: flex; background: white;
+  border-bottom: 2px solid #f0e0e0;
+}
+.main-tab {
+  flex: 1; padding: 13px 8px; border: none; background: none;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 0.88rem;
+  color: var(--text-light); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+  transition: all 0.2s; font-weight: 500;
+}
+.main-tab.active { color: var(--pink-dark); border-bottom-color: var(--pink-dark); font-weight: 700; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== 行程頁 ===== */
+.itinerary-page { padding: 14px; }
+
+/* Flight card */
+.flight-row {
+  display: flex; gap: 10px; margin-bottom: 14px;
+}
+.flight-card {
+  flex: 1; background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px; overflow: hidden;
+}
+.flight-card.depart { border-top: 4px solid var(--blue); }
+.flight-card.return { border-top: 4px solid var(--pink-dark); }
+.flight-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.flight-card.depart .flight-label { color: var(--blue); }
+.flight-card.return .flight-label { color: var(--pink-dark); }
+.flight-num { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.flight-row-info { font-size: 0.76rem; color: var(--text-light); margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+.flight-row-info strong { color: var(--text); }
+
+/* Hotel */
+.hotel-section { margin-bottom: 14px; }
+.section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px; padding-left: 4px; }
+.hotel-list { display: flex; flex-direction: column; gap: 8px; }
+.hotel-card {
+  background: var(--card); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+}
+.hotel-date { font-size: 0.72rem; background: var(--gold-light); color: var(--gold); padding: 3px 8px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+.hotel-info { flex: 1; }
+.hotel-name { font-size: 0.88rem; font-weight: 700; }
+.hotel-loc { font-size: 0.74rem; color: var(--text-light); margin-top: 2px; }
+
+/* Day cards */
+.day-card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+}
+.day-header {
+  padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+  color: white; font-weight: 700;
+}
+.day-num { font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+.day-date { font-size: 0.78rem; opacity: 0.85; }
+.day-stops { padding: 6px 0; }
+.stop-row {
+  display: flex; align-items: center; padding: 9px 16px; gap: 10px;
+  border-bottom: 1px solid #faf4f4;
+}
+.stop-row:last-child { border-bottom: none; }
+.stop-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stop-name { font-size: 0.88rem; flex: 1; }
+.stop-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; flex-shrink: 0; }
+
+/* Day colors */
+.day1 { background: linear-gradient(135deg, #c97070, #e8a0a0); }
+.day2 { background: linear-gradient(135deg, #c9a84c, #e8c870); }
+.day3 { background: linear-gradient(135deg, #6a8fc4, #90b0d8); }
+.day4 { background: linear-gradient(135deg, #7aab8a, #9ac8aa); }
+.day5 { background: linear-gradient(135deg, #9a7ec8, #b8a0dc); }
+.dot1 { background: #c97070; }
+.dot2 { background: #c9a84c; }
+.dot3 { background: #6a8fc4; }
+.dot4 { background: #7aab8a; }
+.dot5 { background: #9a7ec8; }
+
+/* ===== 採購頁 ===== */
+.shop-page { padding: 0; }
+
+/* Sub tabs */
+.sub-tabs {
+  display: flex; overflow-x: auto; background: white;
+  border-bottom: 1px solid #f0e0e0; padding: 0 6px; gap: 2px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.sub-tabs::-webkit-scrollbar { display: none; }
+.sub-tab {
+  flex-shrink: 0; padding: 10px 12px; border: none; background: none;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 0.78rem;
+  color: var(--text-light); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+  white-space: nowrap; transition: all 0.2s;
+}
+.sub-tab.active { color: var(--pink-dark); border-bottom-color: var(--pink-dark); font-weight: 700; }
+
+.sub-section { display: none; padding: 14px; }
+.sub-section.active { display: block; }
+
+.sec-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  padding: 12px 14px; border-radius: var(--radius); color: white;
+  font-weight: 700; font-size: 0.95rem;
+}
+.sec-header .emoji { font-size: 1.3rem; }
+
+.store-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+.store-name { padding: 11px 14px 6px; font-weight: 700; font-size: 0.92rem; }
+.store-addr { padding: 0 14px 8px; font-size: 0.73rem; color: var(--text-light); }
+.divider { height: 1px; background: #f5eded; margin: 0 14px; }
+
+.item-row {
+  display: flex; align-items: center; padding: 10px 14px; gap: 11px;
+  cursor: pointer; border-bottom: 1px solid #faf4f4; transition: background 0.15s;
+}
+.item-row:last-child { border-bottom: none; }
+.item-row.checked { opacity: 0.45; }
+.item-row.checked .item-name { text-decoration: line-through; }
+
+.chk {
+  width: 22px; height: 22px; border: 2px solid #ddd; border-radius: 6px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  background: white; transition: all 0.2s;
+}
+.chk.done { border-color: var(--green); background: var(--green); }
+.chk.done::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+
+.item-name { font-size: 0.88rem; flex: 1; line-height: 1.4; }
+.item-sub { font-size: 0.73rem; color: var(--text-light); margin-top: 2px; }
+.badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; flex-shrink: 0; }
+.bf { background:#fee2e2;color:#c0392b; }
+.bb { background:#fce7f3;color:#9d174d; }
+.bh { background:#e0e7ff;color:#3730a3; }
+.bs { background:#fef3c7;color:#92400e; }
+.bl { background:#d1fae5;color:#065f46; }
+
+.tip {
+  background: linear-gradient(135deg,#fdf4e0,#fef9ed);
+  border: 1px solid #f0d88a; border-radius: var(--radius);
+  padding: 12px 14px; margin-bottom: 12px;
+  font-size: 0.80rem; line-height: 1.7; color: #6b4c10;
+}
+.tip strong { color: #92400e; }
+
+.summary-bar {
+  display: flex; justify-content: space-around; background: var(--card);
+  padding: 14px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.sum-n { text-align: center; }
+.sum-n .n { font-size: 1.5rem; font-weight: 700; color: var(--pink-dark); }
+.sum-n .l { font-size: 0.70rem; color: var(--text-light); margin-top: 2px; }
+
+.clear-btn {
+  display: block; width: 100%; padding: 12px;
+  border: 2px solid #e0c0c0; background: white; border-radius: var(--radius);
+  color: var(--pink-dark); font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.86rem; font-weight: 600; cursor: pointer; margin-top: 12px;
+}
+
+.h-hakone { background: linear-gradient(135deg,#c97070,#e8a0a0); }
+.h-kamakura { background: linear-gradient(135deg,#6a8fc4,#a0c0e8); }
+.h-tokyo { background: linear-gradient(135deg,#c9a84c,#e8d07a); }
+.h-harajuku { background: linear-gradient(135deg,#9a7ec8,#c4a8e8); }
+.h-hair { background: linear-gradient(135deg,#7aab8a,#a8d4b8); }
+.h-beauty { background: linear-gradient(135deg,#e891a0,#f4c0c8); }
+.h-seven { background: linear-gradient(135deg,#e87820,#f4a860); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇯🇵 日本旅遊 2026</h1>
+  <p>6/01（一）→ 6/06（六）· 5晚6天</p>
+  <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  <div class="prog-text" id="pt">採購進度：0 / 0 項</div>
+</header>
+
+<!-- MAIN TABS -->
+<div class="main-tabs">
+  <button class="main-tab active" onclick="showPage('itinerary',this)">🗓️ 行程</button>
+  <button class="main-tab" onclick="showPage('shop',this)">🛍️ 採購清單</button>
+  <button class="main-tab" onclick="showPage('cards',this)">🪧 對照卡</button>
+</div>
+
+<!-- ========== 行程頁 ========== -->
+<div class="page active" id="page-itinerary">
+  <div class="itinerary-page">
+
+    <!-- 航班 -->
+    <div class="section-title" style="margin-top:4px">✈️ 航班資訊</div>
+    <div class="flight-row">
+      <div class="flight-card depart">
+        <div class="flight-label">去程</div>
+        <div class="flight-num">IT 216</div>
+        <div class="flight-row-info">📅 <strong>6/01（一）</strong></div>
+        <div class="flight-row-info">🛫 <strong>00:10</strong> 桃園 T1</div>
+        <div class="flight-row-info">🛬 <strong>04:25</strong> 羽田 T3</div>
+        <div class="flight-row-info">💺 <strong>6F</strong> · 行李 20kg</div>
+      </div>
+      <div class="flight-card return">
+        <div class="flight-label">回程</div>
+        <div class="flight-num">IT 217</div>
+        <div class="flight-row-info">📅 <strong>6/06（六）</strong></div>
+        <div class="flight-row-info">🛫 <strong>05:25</strong> 羽田 T3</div>
+        <div class="flight-row-info">🛬 <strong>08:00</strong> 桃園 T1</div>
+        <div class="flight-row-info">💺 <strong>5A</strong> · 行李 30kg</div>
+      </div>
+    </div>
+
+    <!-- 住宿 -->
+    <div class="section-title">🏨 住宿安排</div>
+    <div class="hotel-list" style="margin-bottom:16px">
+      <div class="hotel-card">
+        <div class="hotel-date">6/1–6/2</div>
+        <div class="hotel-info">
+          <div class="hotel-name">WPU Hotel Hakone</div>
+          <div class="hotel-loc">📍 強羅，箱根</div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-date">6/2–6/3</div>
+        <div class="hotel-info">
+          <div class="hotel-name">Hotel Metropolitan Kamakura</div>
+          <div class="hotel-loc">📍 鎌倉</div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-date">6/3–6/5</div>
+        <div class="hotel-info">
+          <div class="hotel-name">WPU Hotel Shinjuku</div>
+          <div class="hotel-loc">📍 新宿，東京</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 每日行程 -->
+    <div class="section-title">📍 每日行程</div>
+
+    <!-- Day 1 -->
+    <div class="day-card">
+      <div class="day-header day1">
+        <div>
+          <div class="day-num">DAY 1</div>
+          <div class="day-date">6/01（週一）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">羽田 → 新宿 → 箱根</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">羽田機場抵達</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">04:25</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">新宿 放行李</div><span class="stop-tag" style="background:#fef3c7;color:#92400e">過境</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">大湧谷</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">桃源台港 → 元箱根港（海賊觀光船）</div><span class="stop-tag" style="background:#e0e7ff;color:#3730a3">交通</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">強羅 入住 WPU Hotel Hakone</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header day2">
+        <div>
+          <div class="day-num">DAY 2</div>
+          <div class="day-date">6/02（週二）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">箱根 → 鎌倉</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">強羅</div><span class="stop-tag" style="background:#fef3c7;color:#92400e">早晨</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根強羅公園</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根雕刻森林美術館</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根湯本商店街 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">鎌倉 入住 Hotel Metropolitan</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card">
+      <div class="day-header day3">
+        <div>
+          <div class="day-num">DAY 3</div>
+          <div class="day-date">6/03（週三）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">鎌倉 → 江之島 → 新宿</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">小町通商店街 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">鶴岡八幡宮</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">長谷（神奈川）</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">鎌倉高校前</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">江之島・江之島水族館</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">新宿 入住 WPU Hotel Shinjuku</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card">
+      <div class="day-header day4">
+        <div>
+          <div class="day-num">DAY 4</div>
+          <div class="day-date">6/04（週四）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">東京車站 → 皇居 → 池袋</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">東京車站 伴手禮掃貨 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">皇居</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">池袋</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">逛街</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">吉伊卡哇樂園（Chiikawa Park）</div><span class="stop-tag" style="background:#e0e7ff;color:#3730a3">限定</span></div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card">
+      <div class="day-header day5">
+        <div>
+          <div class="day-num">DAY 5</div>
+          <div class="day-date">6/05（週五）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">明治神宮 → 原宿 → 新宿</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">明治神宮</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">原宿表參道 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">@cosme TOKYO（美妝）💄</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">美妝</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">新宿 最後採購</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card">
+      <div class="day-header" style="background:linear-gradient(135deg,#888,#aaa)">
+        <div>
+          <div class="day-num">DAY 6</div>
+          <div class="day-date">6/06（週六）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">羽田 → 桃園 返台</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot" style="background:#888"></div><div class="stop-name">羽田機場出發 IT217</div><span class="stop-tag" style="background:#f3f4f6;color:#555">05:25</span></div>
+        <div class="stop-row"><div class="stop-dot" style="background:#888"></div><div class="stop-name">桃園機場抵達</div><span class="stop-tag" style="background:#f3f4f6;color:#555">08:00</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== 採購頁 ========== -->
+<div class="page" id="page-shop">
+
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub('sum',this)">📊 總覽</button>
+    <button class="sub-tab" onclick="showSub('hakone',this)">🏔️ 箱根</button>
+    <button class="sub-tab" onclick="showSub('kamakura',this)">⛩️ 鎌倉</button>
+    <button class="sub-tab" onclick="showSub('tokyo',this)">🚉 東京站</button>
+    <button class="sub-tab" onclick="showSub('harajuku',this)">🌸 原宿</button>
+    <button class="sub-tab" onclick="showSub('hair',this)">💇 京喚羽</button>
+    <button class="sub-tab" onclick="showSub('beauty',this)">💄 美妝</button>
+    <button class="sub-tab" onclick="showSub('seven',this)">🏪 7-11</button>
+  </div>
+
+  <!-- 總覽 -->
+  <div class="sub-section active" id="sub-sum">
+    <div class="summary-bar">
+      <div class="sum-n"><div class="n" id="s-total">0</div><div class="l">總項目</div></div>
+      <div class="sum-n"><div class="n" id="s-done" style="color:var(--green)">0</div><div class="l">已買</div></div>
+      <div class="sum-n"><div class="n" id="s-left" style="color:var(--gold)">0</div><div class="l">未買</div></div>
+    </div>
+    <div class="tip">
+      💡 <strong>購物小提醒</strong><br>
+      ✈️ 6/01 出發 → 6/06 返台<br>
+      🧳 箱根→鎌倉→東京站→原宿→池袋→新宿<br>
+      💴 購物滿 ¥5,000 記得退稅（帶護照）<br>
+      📦 京喚羽請事先用 IG 私訊髮廊確認庫存
+    </div>
+    <div class="tip" style="background:linear-gradient(135deg,#e8f4ec,#f4f9f5);border-color:#aed4b8;color:#2d6040">
+      🗓️ <strong>採購地點對應行程</strong><br>
+      第2天：箱根湯本商店街<br>
+      第3天：鎌倉小町通商店街<br>
+      第4天：東京車站 GRANSTA<br>
+      第5天：原宿表參道・@cosme
+    </div>
+    <button class="clear-btn" onclick="clearAll()">🗑️ 清除所有打勾</button>
+  </div>
+
+  <!-- 箱根 -->
+  <div class="sub-section" id="sub-hakone">
+    <div class="sec-header h-hakone"><span class="emoji">🏔️</span> 箱根湯本 伴手禮</div>
+    <div class="store-card">
+      <div class="store-name">🍡 菊川商店</div>
+      <div class="store-addr">📍 箱根町湯本706-17</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根溫泉饅頭</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍡 丸嶋本店</div>
+      <div class="store-addr">📍 箱根町湯本706-14</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根溫泉饅頭<div class="item-sub">老鋪・口感扎實</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🥐 Grande Rivière</div>
+      <div class="store-addr">📍 箱根町湯本704</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根麵包脆餅</div><span class="badge bf">食物</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">☕ 箱根焙煎珈琲</div>
+      <div class="store-addr">📍 箱根町湯本702</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">咖啡牛奶霜淇淋<div class="item-sub">現吃・邊逛邊吃</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍜 蕎麥麵はつ花本店</div>
+      <div class="store-addr">📍 箱根町湯本635</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">天婦羅天蕎麵<div class="item-sub">百年老店・箱根必吃</div></div><span class="badge bf">用餐</span></div>
+    </div>
+  </div>
+
+  <!-- 鎌倉 -->
+  <div class="sub-section" id="sub-kamakura">
+    <div class="sec-header h-kamakura"><span class="emoji">⛩️</span> 鎌倉・小町通商店街</div>
+    <div class="store-card">
+      <div class="store-name">🥐 Giraffa咖哩麵包</div>
+      <div class="store-addr">📍 鎌倉市小町2-2-21</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">咖哩麵包<div class="item-sub">現炸排隊名物</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🪷 ともや大佛燒</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-6-8</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">紅豆口味（健康款）</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">卡士達口味（人氣款）</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">紫薯口味（金運款）</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🌭 腸詰屋</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-4-20</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">原味德國香腸（プレーン）</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🐿️ 鎌倉紅谷 八幡宮前本店</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-12-4</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">松鼠核桃糕（クルミっ子）<div class="item-sub">鎌倉最強伴手禮</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🕊️ 豐島屋</div>
+      <div class="store-addr">📍 鎌倉市小町2-11-19</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">鴿子餅乾（鳩サブレー）</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍰 鎌倉五郎</div>
+      <div class="store-addr">📍 鎌倉市小町2-9-2</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">奶油夾心餅<div class="item-sub">抹茶・紅豆・花生・芝麻</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍛 Caraway咖哩飯</div>
+      <div class="store-addr">📍 鎌倉市小町2-12-20</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">干貝咖哩</div><span class="badge bf">用餐</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">牛肉咖哩</div><span class="badge bf">用餐</span></div>
+    </div>
+  </div>
+
+  <!-- 東京站 -->
+  <div class="sub-section" id="sub-tokyo">
+    <div class="sec-header h-tokyo"><span class="emoji">🚉</span> 東京車站伴手禮</div>
+    <div class="tip">💡 大多在 <strong>GRANSTA B1</strong>（改札內）或 <strong>Tokyo Gift Palette</strong>（八重洲北口外）可一次掃完！</div>
+    <div class="store-card">
+      <div class="store-name">🧈 PRESS BUTTER SAND</div>
+      <div class="store-addr">📍 JR東京站南通路 / 大丸地下1樓</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">奶油沙布列夾心餅<div class="item-sub">東京站限定款</div></div><span class="badge bl">限定</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍫 THE CHOCOLATE SAND TOKYO</div>
+      <div class="store-addr">📍 GRANSTA B1F</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">巧克力夾心沙布列</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🌹 TOKYO TULIP ROSE</div>
+      <div class="store-addr">📍 改札內1F 八重洲中央通路</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">鬱金香玫瑰餅乾<div class="item-sub">包裝精美・送禮首選</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍮 Brulee Merize</div>
+      <div class="store-addr">📍 Tokyo Gift Palette 八重洲北口外</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">焦糖布丁</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🧀 LeTAO 小樽洋菓子鋪</div>
+      <div class="store-addr">📍 Tokyo Gift Palette</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">雙層起司蛋糕<div class="item-sub">北海道名物・冷藏版</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+  </div>
+
+  <!-- 原宿 -->
+  <div class="sub-section" id="sub-harajuku">
+    <div class="sec-header h-harajuku"><span class="emoji">🌸</span> 原宿・表參道</div>
+    <div class="store-card">
+      <div class="store-name">🍩 I'm donut?</div>
+      <div class="store-addr">📍 東京Metro副都心線3號出口</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">生甜甜圈<div class="item-sub">超人氣・建議一開門就排隊</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🐾 LAFORET原宿 B1F</div>
+      <div class="store-addr">📍 1-11-6 Jingumae, Shibuya</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">CHIIKAWA BAKERY POP UP<div class="item-sub">吉伊卡哇麵包・限定快閃！</div></div><span class="badge bl">限定</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Hare（1F 服飾）</div><span class="badge bs">逛街</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Randa（1.5F 鞋）</div><span class="badge bs">逛街</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">merry jenny / MAJESTIC LEGON</div><span class="badge bs">逛街</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">⚡ 哈利波特旗艦店</div>
+      <div class="store-addr">📍 6-31-17 Jingumae（明治神宮站前）</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">哈利波特日本限定周邊</div><span class="badge bl">限定</span></div>
+    </div>
+  </div>
+
+  <!-- 京喚羽 -->
+  <div class="sub-section" id="sub-hair">
+    <div class="sec-header h-hair"><span class="emoji">💇</span> 京喚羽 TOKIO IE</div>
+    <div class="tip">
+      💡 <strong>只能在授權髮廊購買</strong>，無法在藥妝店買到。<br>
+      出發前上官網查詢新宿・表參道附近髮廊，用 IG 私訊確認庫存！<br><br>
+      💴 日本價格比台灣便宜約一半！台灣 $6,300 → 日本約 ¥13,800
+    </div>
+    <div class="store-card">
+      <div class="store-name">✨ 居家洗護系列</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">喚羽淨露洗髮精 400ml<div class="item-sub">氨基酸・約 ¥4,840</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">喚羽凝脂護髮素 400ml<div class="item-sub">輕盈滋潤・約 ¥5,082</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">金喚羽京澤精華 100ml<div class="item-sub">髮油・超強吸收・約 ¥3,872</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">白金系列護髮膜 200ml<div class="item-sub">最高修護・富勒烯成分</div></div><span class="badge bh">護髮</span></div>
+    </div>
+  </div>
+
+  <!-- 美妝 -->
+  <div class="sub-section" id="sub-beauty">
+    <div class="sec-header h-beauty"><span class="emoji">💄</span> @cosme 美妝保養</div>
+    <div class="tip">💡 <strong>@cosme TOKYO</strong> 在原宿・神宮前1-14-27，第5天順路去！</div>
+
+    <!-- CPB 肌膚之鑰 -->
+    <div class="store-card">
+      <div class="store-name">💎 肌膚之鑰 Clé de Peau Beauté（CPB）</div>
+      <div style="padding:8px 14px 4px;font-size:0.73rem;color:#9d174d;font-weight:600;">資生堂頂級品牌・日本買比台灣省 20-30%・日版配方更細緻</div>
+      <div class="divider"></div>
+
+      <!-- 妝前乳對照圖區塊 -->
+      <div style="padding:12px 14px 8px;">
+        <div style="font-size:0.78rem;font-weight:700;color:#3a2e2e;margin-bottom:10px;">🧴 妝前乳 4款對照 — 依膚質選</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div style="background:#fdf0f5;border:1px solid #f0c8d8;border-radius:10px;padding:9px;text-align:center;">
+            <img src="https://www.cledepeau-beaute.com/dw/image/v2/BCHJ_PRD/on/demandware.static/-/Sites-shiseido-master-catalog/default/dw6e5edda8/images/hi-res/cle-de-peau-beaute/skincare/primers/CPB_B00091-primer_hi-res.jpg" 
+                 alt="光采無瑕妝前凝霜" 
+                 style="width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;" 
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;width:64px;height:64px;background:#fce7f3;border-radius:8px;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;">💊</div>
+            <div style="font-size:0.70rem;font-weight:700;color:#9d174d;line-height:1.3;">光采無瑕<br>妝前凝霜</div>
+            <div style="font-size:0.62rem;color:#c87090;margin-top:2px;">混合肌・遮毛孔</div>
+          </div>
+          <div style="background:#f5f0fd;border:1px solid #d8c8f0;border-radius:10px;padding:9px;text-align:center;">
+            <img src="https://www.cledepeau-beaute.com/dw/image/v2/BCHJ_PRD/on/demandware.static/-/Sites-shiseido-master-catalog/default/dwb1234567/images/hi-res/cle-de-peau-beaute/makeup/primers/CPB-primer-matte.jpg" 
+                 alt="無瑕柔霧凝霜"
+                 style="width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;width:64px;height:64px;background:#ede7f6;border-radius:8px;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;">🌫️</div>
+            <div style="font-size:0.70rem;font-weight:700;color:#6a3fa0;line-height:1.3;">無瑕柔霧<br>凝霜</div>
+            <div style="font-size:0.62rem;color:#8060b0;margin-top:2px;">油肌・控油霧面</div>
+          </div>
+          <div style="background:#f0f5fd;border:1px solid #c8d8f0;border-radius:10px;padding:9px;text-align:center;">
+            <img src="https://www.cledepeau-beaute.com/dw/image/v2/BCHJ_PRD/on/demandware.static/-/Sites-shiseido-master-catalog/default/dw9abc1234/images/hi-res/cle-de-peau-beaute/skincare/primers/CPB_radiance-enhancing-primer-serum.jpg" 
+                 alt="光采無瑕妝前凝露"
+                 style="width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;width:64px;height:64px;background:#e3f0ff;border-radius:8px;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;">💧</div>
+            <div style="font-size:0.70rem;font-weight:700;color:#3060a0;line-height:1.3;">光采無瑕<br>妝前凝露</div>
+            <div style="font-size:0.62rem;color:#4070b0;margin-top:2px;">乾肌・水光清爽</div>
+          </div>
+          <div style="background:#f0fdf5;border:1px solid #c8f0d8;border-radius:10px;padding:9px;text-align:center;">
+            <img src="https://www.cledepeau-beaute.com/dw/image/v2/BCHJ_PRD/on/demandware.static/-/Sites-shiseido-master-catalog/default/dw5ef67890/images/hi-res/cle-de-peau-beaute/makeup/primers/CPB-brightening-enhancer.jpg" 
+                 alt="柔光鑽白妝前霜"
+                 style="width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;width:64px;height:64px;background:#e0f5ea;border-radius:8px;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;">✨</div>
+            <div style="font-size:0.70rem;font-weight:700;color:#20704a;line-height:1.3;">柔光鑽白<br>妝前霜</div>
+            <div style="font-size:0.62rem;color:#30905a;margin-top:2px;">乾混肌・提亮氣色</div>
+          </div>
+        </div>
+        <div style="background:#fff8e8;border:1px solid #f0d88a;border-radius:8px;padding:8px 10px;font-size:0.70rem;color:#7a5010;line-height:1.6;">
+          💡 日版容量 25g・比台灣版更易推開<br>
+          💰 台灣售價 NT$2,100・日本約 ¥7,500（省約 $400）
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">光采無瑕妝前凝霜<div class="item-sub">混合肌首選・柔化毛孔・讓粉底更服貼</div></div><span class="badge bb">妝前</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">無瑕柔霧凝霜<div class="item-sub">油肌首選・控油霧面感・持久不脫妝</div></div><span class="badge bb">妝前</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">光采無瑕妝前凝露<div class="item-sub">乾肌首選・比凝霜更清爽・快速吸收</div></div><span class="badge bb">妝前</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">柔光鑽白妝前霜<div class="item-sub">乾混肌・奶油光質地・提亮氣色柔焦</div></div><span class="badge bb">妝前</span></div>
+      <div class="divider"></div>
+
+      <!-- 抗老保養 -->
+      <div style="padding:10px 14px 4px;font-size:0.78rem;font-weight:700;color:#3a2e2e;">✨ 抗老保養 明星產品</div>
+      <div style="padding:0 14px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:#fdf9e8;border:1px solid #e8d88a;border-radius:10px;padding:9px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:4px;">⚗️</div>
+          <div style="font-size:0.68rem;font-weight:700;color:#7a5010;line-height:1.3;">激光瓶<br>精萃光采晶露</div>
+          <div style="font-size:0.60rem;color:#9a7030;margin-top:2px;">前導精華・促進吸收</div>
+        </div>
+        <div style="background:#fdf5f0;border:1px solid #e8c8a0;border-radius:10px;padding:9px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:4px;">🏆</div>
+          <div style="font-size:0.68rem;font-weight:700;color:#8a3010;line-height:1.3;">精質乳霜<br>（限定版）</div>
+          <div style="font-size:0.60rem;color:#b04020;margin-top:2px;">抗老乾肌神器</div>
+        </div>
+        <div style="background:#fef0f5;border:1px solid #f0c0d0;border-radius:10px;padding:9px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:4px;">💛</div>
+          <div style="font-size:0.68rem;font-weight:700;color:#9d174d;line-height:1.3;">24K黃金精華<br>40ml</div>
+          <div style="font-size:0.60rem;color:#b03060;margin-top:2px;">A酯抗紋路鬆弛</div>
+        </div>
+        <div style="background:#f5f0fd;border:1px solid #d0c0f0;border-radius:10px;padding:9px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:4px;">🌸</div>
+          <div style="font-size:0.68rem;font-weight:700;color:#6a3fa0;line-height:1.3;">精萃光采<br>保濕露</div>
+          <div style="font-size:0.60rem;color:#8060b0;margin-top:2px;">基礎保濕・整頓肌質</div>
+        </div>
+      </div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">激光瓶 精萃光采晶露<div class="item-sub">前導修護精華・化妝水前使用・促進後續吸收</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">精質乳霜（限定版）<div class="item-sub">每年新包裝・乾肌首選・日本特賣最划算</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">24K黃金精華 40ml<div class="item-sub">NT$8,500→日本約省¥2,000・A酯抗老抗紋</div></div><span class="badge bb">保養</span></div>
+    </div>
+
+    <div class="store-card">
+      <div class="store-name">🌿 資生堂日本限定</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ELIXIR 怡麗絲爾系列<div class="item-sub">日本限定・台灣買不到・抗老保濕</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ANESSA 安耐曬<div class="item-sub">日本國內款・防曬力更強</div></div><span class="badge bb">防曬</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">MAQuillAGE 心機彩妝<div class="item-sub">日本限定色</div></div><span class="badge bb">彩妝</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🏆 2026必買排行</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">CEZANNE 藍色提亮液<div class="item-sub">修飾暗沉・SPF19・約 ¥700</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">KATE 怪獸級持色唇膏<div class="item-sub">日本限定新色・約 ¥1,400</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Excel 四色眼影盤<div class="item-sub">台灣沒有的限定新色</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Biore 含水防曬水凝乳<div class="item-sub">妝前隔離・約 ¥878</div></div><span class="badge bb">防曬</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">QUALITY 1st Derma Laser 面膜<div class="item-sub">7片入・約 ¥700</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">KOSE 酒粕亮白面膜<div class="item-sub">保濕亮白</div></div><span class="badge bb">保養</span></div>
+    </div>
+  </div>
+
+  <!-- 7-11 -->
+  <div class="sub-section" id="sub-seven">
+    <div class="sec-header h-seven"><span class="emoji">🏪</span> 7-ELEVEN × 砂糖樹</div>
+    <div class="store-card">
+      <div class="store-name">🌲 砂糖樹 限定甜點</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 瑞士捲<div class="item-sub">經典款・奶油夾心</div></div><span class="badge bl">必買</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 布丁<div class="item-sub">滑嫩・超人氣</div></div><span class="badge bl">必買</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 抹茶系列（季節限定）</div><span class="badge bl">限定</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 草莓系列（季節限定）</div><span class="badge bl">限定</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🛒 7-11 其他必掃</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">金の食パン 黃金生吐司<div class="item-sub">早餐必買</div></div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ホットスナック 炸雞</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">日本限定飲料</div><span class="badge bf">現喝</span></div>
+    </div>
+  </div>
+
+</div><!-- end shop page -->
+
+<!-- ========== 對照卡頁 ========== -->
+<div class="page" id="page-cards">
+<style>
+.cards-page { padding: 12px 14px 60px; }
+.card-section-title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--text-light); text-transform: uppercase;
+  margin: 18px 0 8px 2px;
+}
+.card-section-title:first-child { margin-top: 4px; }
+.item-card {
+  background: white; border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(180,120,120,0.10);
+  margin-bottom: 10px; overflow: hidden;
+  border: 1px solid #f0e8e8;
+}
+.item-card-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px 9px;
+}
+.item-card-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.item-card-zh { font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.item-card-jp { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; font-style: italic; }
+.item-card-divider { height: 1px; background: #f5eded; margin: 0 14px; }
+.item-card-body { padding: 8px 14px 11px; }
+.item-card-desc { font-size: 0.76rem; color: #5a4a4a; line-height: 1.6; }
+.item-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.ic-tag {
+  font-size: 0.66rem; padding: 2px 8px; border-radius: 20px;
+  font-weight: 600;
+}
+.ic-loc { background: #e0e7ff; color: #3730a3; }
+.ic-tip { background: #fef3c7; color: #92400e; }
+.ic-price { background: #d1fae5; color: #065f46; }
+.ic-cat-food { background: #fee2e2; color: #b91c1c; }
+.ic-cat-beauty { background: #fce7f3; color: #9d174d; }
+.ic-cat-hair { background: #e0e7ff; color: #3730a3; }
+.ic-cat-gift { background: #fef9c3; color: #854d0e; }
+.card-intro {
+  background: linear-gradient(135deg,#fdf4e0,#fef9ed);
+  border: 1px solid #f0d88a; border-radius: 12px;
+  padding: 11px 14px; margin-bottom: 14px;
+  font-size: 0.78rem; line-height: 1.7; color: #6b4c10;
+}
+.card-filter-bar {
+  display: flex; overflow-x: auto; gap: 6px;
+  padding-bottom: 10px; scrollbar-width: none;
+}
+.card-filter-bar::-webkit-scrollbar { display: none; }
+.cf-btn {
+  flex-shrink: 0; padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid #e0c8c8; background: white;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 0.76rem;
+  color: var(--text-light); cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+}
+.cf-btn.active { background: var(--pink-dark); color: white; border-color: var(--pink-dark); }
+</style>
+
+<div class="cards-page">
+  <div class="card-intro">
+    🪧 <strong>店員對照卡</strong> — 直接把手機給店員看，指著卡片就能買！<br>
+    卡片附中文說明 + 日文商品名稱，不用開口也沒問題 😊
+  </div>
+
+  <!-- 分類篩選 -->
+  <div class="card-filter-bar" id="cfBar">
+    <button class="cf-btn active" onclick="filterCards('all',this)">全部</button>
+    <button class="cf-btn" onclick="filterCards('food',this)">🍱 食物</button>
+    <button class="cf-btn" onclick="filterCards('gift',this)">🎁 伴手禮</button>
+    <button class="cf-btn" onclick="filterCards('beauty',this)">💄 美妝保養</button>
+    <button class="cf-btn" onclick="filterCards('hair',this)">💇 護髮</button>
+  </div>
+
+  <!-- ── 食物 ── -->
+  <div class="card-section-title c-food">🍱 食物・現吃</div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0e8;">🥟</div>
+      <div><div class="item-card-zh">箱根溫泉饅頭</div><div class="item-card-jp">温泉まんじゅう</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">箱根湯本必買的紅豆餡蒸饅頭，外皮Q軟帶茶香。<br>推薦：菊川商店 / 丸嶋本店</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 箱根湯本</span><span class="ic-tag ic-cat-food">第2天</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fef3e8;">🥐</div>
+      <div><div class="item-card-zh">箱根麵包脆餅</div><div class="item-card-jp">ラスク（箱根）</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">Grande Rivière 的招牌，奶油烘烤後酥脆，多種口味可選。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 箱根湯本</span><span class="ic-tag ic-cat-food">第2天</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0f5;">🍦</div>
+      <div><div class="item-card-zh">咖啡牛奶霜淇淋</div><div class="item-card-jp">コーヒーミルクソフトクリーム</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">箱根焙煎珈琲限定，濃郁咖啡香，邊逛商店街邊吃。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 箱根湯本</span><span class="ic-tag ic-tip">現吃</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff8e8;">🍜</div>
+      <div><div class="item-card-zh">天婦羅天蕎麥麵</div><div class="item-card-jp">天ぷら天せいろ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">はつ花本店百年老店，現炸天婦羅配蕎麥麵，湯頭清甜。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 箱根湯本</span><span class="ic-tag ic-tip">用餐</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0e8;">🍞</div>
+      <div><div class="item-card-zh">咖哩麵包</div><div class="item-card-jp">カレーパン</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">Giraffa 現炸排隊名物，外皮香酥，內餡咖哩濃郁不辣。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 鎌倉小町通</span><span class="ic-tag ic-cat-food">第3天</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fef0f8;">🪷</div>
+      <div><div class="item-card-zh">大佛燒</div><div class="item-card-jp">大仏焼き</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">大佛造型人形燒，有紅豆（あずき）、卡士達（カスタード）、紫薯（紫いも）三種口味。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 鎌倉 ともや</span><span class="ic-tag ic-tip">現吃</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff4e8;">🌭</div>
+      <div><div class="item-card-zh">原味德國香腸</div><div class="item-card-jp">プレーンソーセージ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">腸詰屋出品，現烤香腸，肉質紮實、皮脆多汁。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 鎌倉</span><span class="ic-tag ic-tip">現吃</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0e8;">🍮</div>
+      <div><div class="item-card-zh">焦糖布丁</div><div class="item-card-jp">ブリュレプリン</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">Brulee Merize 出品，表面脆焦糖層，口感滑嫩濃郁。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站 八重洲北口</span><span class="ic-tag ic-cat-food">第4天</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="food">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0f5;">🍩</div>
+      <div><div class="item-card-zh">生甜甜圈</div><div class="item-card-jp">生ドーナツ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">I'm donut? 超人氣，外皮Q彈、內餡奶油，建議開門就去排！</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 原宿</span><span class="ic-tag ic-cat-food">第5天</span><span class="ic-tag ic-tip">早點去排</span></div>
+    </div>
+  </div>
+
+  <!-- ── 伴手禮 ── -->
+  <div class="card-section-title c-gift">🎁 伴手禮</div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fef9e8;">🐿️</div>
+      <div><div class="item-card-zh">松鼠核桃糕</div><div class="item-card-jp">クルミっ子</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">鎌倉紅谷出品，核桃焦糖夾心奶油餅乾，鎌倉最強伴手禮，送禮必買。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 鎌倉紅谷 八幡宮前本店</span><span class="ic-tag ic-cat-gift">送禮</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f0f8ff;">🕊️</div>
+      <div><div class="item-card-zh">鴿子餅乾</div><div class="item-card-jp">鳩サブレー</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">豐島屋經典款，酥鬆奶油餅乾，鴿子造型，鎌倉百年老鋪代表作。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 豐島屋 鎌倉</span><span class="ic-tag ic-cat-gift">送禮</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fef5e8;">🍪</div>
+      <div><div class="item-card-zh">奶油夾心餅</div><div class="item-card-jp">クリームサンドクッキー</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">鎌倉五郎出品，抹茶（抹茶）、紅豆（あずき）、花生（ピーナッツ）、芝麻（ごま）多種口味。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 鎌倉五郎</span><span class="ic-tag ic-cat-gift">送禮</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fdf0f5;">🧈</div>
+      <div><div class="item-card-zh">奶油沙布列夾心餅</div><div class="item-card-jp">プレスバターサンド</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">PRESS BUTTER SAND 東京站限定款，奶油焦糖餡，排隊名物，買齊一箱帶回台灣！</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站 GRANSTA</span><span class="ic-tag ic-price">東京站限定</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff8e8;">🍫</div>
+      <div><div class="item-card-zh">巧克力夾心沙布列</div><div class="item-card-jp">ザ・チョコレートサンド東京</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">THE CHOCOLATE SAND TOKYO，濃郁可可夾心，包裝高級適合送禮。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站 GRANSTA B1F</span><span class="ic-tag ic-cat-gift">送禮</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0f5;">🌹</div>
+      <div><div class="item-card-zh">鬱金香玫瑰餅乾</div><div class="item-card-jp">東京チューリップローズ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">TOKYO TULIP ROSE，玫瑰造型酥餅，包裝精美夢幻，送禮首選。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站 八重洲中央通路</span><span class="ic-tag ic-cat-gift">送禮</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f8f0ff;">🍰</div>
+      <div><div class="item-card-zh">雙層起司蛋糕</div><div class="item-card-jp">ドゥーブルフロマージュ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">LeTAO 小樽洋菓子鋪，北海道名物，生起司＋烤起司雙層，入口即化，需冷藏。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站 Tokyo Gift Palette</span><span class="ic-tag ic-tip">⚠️ 需冷藏</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="gift">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff8e0;">🍌</div>
+      <div><div class="item-card-zh">東京香蕉蛋糕</div><div class="item-card-jp">東京ばな奈</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">香蕉造型海綿蛋糕，夾香蕉奶油餡，東京最代表性伴手禮之一。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 東京站</span><span class="ic-tag ic-cat-gift">超定番</span></div>
+    </div>
+  </div>
+
+  <!-- ── 美妝保養 ── -->
+  <div class="card-section-title c-beauty">💄 美妝保養</div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fdf0f8;">💎</div>
+      <div><div class="item-card-zh">肌膚之鑰 光采無瑕妝前凝霜</div><div class="item-card-jp">クレ・ド・ポー ボーテ　タンプリメールエクラｎ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">混合肌首選。柔化毛孔，讓粉底更服貼均勻，SPF25 PA++，保濕感佳。日版 25g，質地比國際版更易推開。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-price">日本省 NT$400+</span><span class="ic-tag ic-cat-beauty">混合肌</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f5f0fd;">🌫️</div>
+      <div><div class="item-card-zh">肌膚之鑰 無瑕柔霧凝霜</div><div class="item-card-jp">クレ・ド・ポー ボーテ　タンプリメールマット</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">油肌首選。霧面質地不乾燥，控油同時保留自然光澤，整天不脫妝不泛油。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-cat-beauty">油肌</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f0f5fd;">💧</div>
+      <div><div class="item-card-zh">肌膚之鑰 光采無瑕妝前凝露</div><div class="item-card-jp">クレ・ド・ポー ボーテ　タンプリメールセラム</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">乾肌首選。比凝霜更清爽水潤，快速吸收不黏膩，水光透亮妝感。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-cat-beauty">乾肌</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f0fdf5;">✨</div>
+      <div><div class="item-card-zh">肌膚之鑰 激光瓶精華</div><div class="item-card-jp">クレ・ド・ポー ボーテ　セラムエクラタン</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">化妝水前使用的前導修護精華，促進後續保養吸收，抗老提亮，油感輕盈好吸收。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-cat-beauty">抗老</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fef9e8;">💛</div>
+      <div><div class="item-card-zh">肌膚之鑰 24K黃金精華</div><div class="item-card-jp">クレ・ド・ポー ボーテ　セラムゴールデン</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">24K黃金A酯複合精粹，免陣痛期抗老，對抗紋路、鬆弛與暗沉，台灣 NT$8,500，日本約省 ¥2,000。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-price">台日省 NT$1,500+</span><span class="ic-tag ic-cat-beauty">抗老</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fdf0f5;">🏆</div>
+      <div><div class="item-card-zh">肌膚之鑰 精質乳霜（限定版）</div><div class="item-card-jp">クレ・ド・ポー ボーテ　ラクレームｎ（限定版）</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">每年推出新限定包裝，乾肌抗老神器，質地濃郁包覆感佳，一罐搞定緊緻保濕抗老。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 百貨公司 CPB 專櫃</span><span class="ic-tag ic-price">日本特賣最划算</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f0f8ff;">☀️</div>
+      <div><div class="item-card-zh">ELIXIR 怡麗絲爾 彈潤眼唇精華乳</div><div class="item-card-jp">エリクシール　エンリッチドリンクルクリーム</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">台灣買不到的資生堂品牌！@cosme殿堂賞產品，酵母萃取+水解彈性蛋白，抗老眼唇紋路。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 @cosme / 藥妝店</span><span class="ic-tag ic-price">台灣買不到</span><span class="ic-tag ic-cat-beauty">抗老</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#e8f8f0;">☀️</div>
+      <div><div class="item-card-zh">&be UV Milk 防曬精華</div><div class="item-card-jp">アンドビー　UVミルク SPF50</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">連兩年 @cosme 最佳防曬 No.1，SPF50 PA++++，自帶亮膚效果，不泛白清爽，台灣只有代購。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 @cosme TOKYO 原宿</span><span class="ic-tag ic-price">台灣買不到</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0e8;">💧</div>
+      <div><div class="item-card-zh">Skin Aqua 小藍瓶防曬精華</div><div class="item-card-jp">スキンアクア　トーンアップUVエッセンス</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">清爽不黏膩、不泛白，含玻尿酸保濕，妝前使用不卡粉，台灣代購貴近一倍。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 藥妝店</span><span class="ic-tag ic-price">台灣貴近一倍</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fdf5ff;">🌿</div>
+      <div><div class="item-card-zh">Saborino 早安面膜</div><div class="item-card-jp">サボリーノ　目ざまシート</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">1分鐘完成化妝水+乳液+保濕打底，夏季版有涼感，早上趕時間必備。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 藥妝店</span><span class="ic-tag ic-cat-beauty">保養</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f0f8e8;">🌾</div>
+      <div><div class="item-card-zh">石澤研究所毛穴撫子米精華面膜</div><div class="item-card-jp">毛穴撫子　お米のマスク</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">日本國產米精華，改善毛孔與乾燥，恢復肌膚彈潤光澤，CP值超高。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 藥妝店 / @cosme</span><span class="ic-tag ic-cat-beauty">保養</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="beauty">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff0f8;">🖤</div>
+      <div><div class="item-card-zh">FANCL 黑炭酵素洗顏粉</div><div class="item-card-jp">ファンケル　ディープクリア洗顔パウダー</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">@cosme最佳洗顏 No.1，顆粒設計好攜帶，洗後毛孔乾淨不乾澀，台灣較貴。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 藥妝店</span><span class="ic-tag ic-price">台灣較貴</span></div>
+    </div>
+  </div>
+
+  <!-- ── 護髮 ── -->
+  <div class="card-section-title c-hair">💇 護髮・京喚羽</div>
+
+  <div class="item-card" data-cat="hair">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#e8f5f0;">🚿</div>
+      <div><div class="item-card-zh">喚羽淨露洗髮精</div><div class="item-card-jp">TOKIO IE　カムイ インカラミ シャンプー</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">TOKIO IE 居家系列，中度受損髮適用，富勒烯成分修護，台灣 NT$2,200 起，日本省約一半。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 授權美髮沙龍</span><span class="ic-tag ic-price">台灣貴一倍</span><span class="ic-tag ic-tip">⚠️ 需提前查沙龍</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="hair">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#e8f5f0;">💚</div>
+      <div><div class="item-card-zh">喚羽凝脂護髮素</div><div class="item-card-jp">TOKIO IE　カムイ インカラミ トリートメント</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">搭配淨露使用效果最佳，輕盈滋潤不油膩，頭髮柔順有光澤。400ml 約 ¥5,082。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 授權美髮沙龍</span><span class="ic-tag ic-price">台灣貴一倍</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="hair">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#fff8e8;">✨</div>
+      <div><div class="item-card-zh">喚羽精華護髮油</div><div class="item-card-jp">TOKIO IE　京澤エッセンス</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">3分鐘快速吸收，維持一整天柔順光澤，台灣僅代購管道，最推薦單品！</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 授權美髮沙龍</span><span class="ic-tag ic-price">台灣買不到</span><span class="ic-tag ic-cat-hair">最推薦</span></div>
+    </div>
+  </div>
+
+  <div class="item-card" data-cat="hair">
+    <div class="item-card-header">
+      <div class="item-card-icon" style="background:#f5f0fd;">🥇</div>
+      <div><div class="item-card-zh">金喚羽系列（重度受損用）</div><div class="item-card-jp">TOKIO IE　ゴールド インカラミ シリーズ</div></div>
+    </div>
+    <div class="item-card-divider"></div>
+    <div class="item-card-body">
+      <div class="item-card-desc">漂染後極度受損髮適用，修護力更強，洗髮精＋護髮素一組購入。台灣 NT$2,700 起。</div>
+      <div class="item-card-tags"><span class="ic-tag ic-loc">📍 授權美髮沙龍</span><span class="ic-tag ic-price">台灣貴一倍</span><span class="ic-tag ic-cat-hair">漂染受損</span></div>
+    </div>
+  </div>
+
+</div><!-- end cards-page -->
+</div><!-- end page-cards -->
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.item-card[data-cat]').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('.card-section-title').forEach(t => {
+    const next = t.nextElementSibling;
+    if (!next) return;
+    let sibling = next;
+    let hasVisible = false;
+    while (sibling && !sibling.classList.contains('card-section-title')) {
+      if (sibling.style.display !== 'none') hasVisible = true;
+      sibling = sibling.nextElementSibling;
+    }
+    t.style.display = hasVisible ? '' : 'none';
+  });
+}
+</script>
+
+<script>
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showSub(name, btn) {
+  document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sub-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggle(row) {
+  const cb = row.querySelector('.chk');
+  const done = cb.classList.contains('done');
+  if (done) { cb.classList.remove('done'); row.classList.remove('checked'); }
+  else { cb.classList.add('done'); row.classList.add('checked'); }
+  updateProgress(); save();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.item-row').length;
+  const done = document.querySelectorAll('.item-row.checked').length;
+  const pct = all > 0 ? Math.round(done / all * 100) : 0;
+  document.getElementById('pf').style.width = pct + '%';
+  document.getElementById('pt').textContent = `採購進度：${done} / ${all} 項（${pct}%）`;
+  document.getElementById('s-total').textContent = all;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-left').textContent = all - done;
+}
+
+function clearAll() {
+  if (!confirm('確定清除所有打勾？')) return;
+  document.querySelectorAll('.item-row').forEach(r => {
+    r.classList.remove('checked');
+    r.querySelector('.chk').classList.remove('done');
+  });
+  try { localStorage.removeItem('jp2026'); } catch(e){}
+  updateProgress();
+}
+
+function save() {
+  const rows = document.querySelectorAll('.item-row');
+  const state = Array.from(rows).map(r => r.classList.contains('checked'));
+  try { localStorage.setItem('jp2026', JSON.stringify(state)); } catch(e){}
+}
+
+function load() {
+  try {
+    const saved = localStorage.getItem('jp2026');
+    if (!saved) return;
+    const state = JSON.parse(saved);
+    document.querySelectorAll('.item-row').forEach((r, i) => {
+      if (state[i]) { r.classList.add('checked'); r.querySelector('.chk').classList.add('done'); }
+    });
+  } catch(e){}
+  updateProgress();
+}
+load();
+</script>
+</body>
+</html>
