@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🇯🇵 日本旅遊 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #e8a0a0;
+  --pink-light: #f9e8e8;
+  --pink-dark: #c97070;
+  --green: #7aab8a;
+  --green-light: #e8f4ec;
+  --gold: #c9a84c;
+  --gold-light: #f8f0dc;
+  --blue: #6a8fc4;
+  --blue-light: #e4edf8;
+  --purple: #9a7ec8;
+  --bg: #fdf8f5;
+  --text: #3a2e2e;
+  --text-light: #8a7070;
+  --card: #ffffff;
+  --shadow: 0 2px 16px rgba(180,120,120,0.10);
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #c97070 0%, #e8a0a0 50%, #c9a84c 100%);
+  color: white; padding: 22px 20px 16px; text-align: center;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(180,100,100,0.25);
+}
+header h1 { font-family: 'Playfair Display', serif; font-size: 1.7rem; letter-spacing: 2px; margin-bottom: 3px; }
+header p { font-size: 0.82rem; opacity: 0.9; }
+.prog-bar { background: rgba(255,255,255,0.3); height: 5px; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.prog-fill { height: 100%; background: white; border-radius: 3px; transition: width 0.4s; }
+.prog-text { font-size: 0.75rem; opacity: 0.85; margin-top: 4px; }
+
+/* MAIN TABS */
+.main-tabs {
+  display: flex; background: white;
+  border-bottom: 2px solid #f0e0e0;
+}
+.main-tab {
+  flex: 1; padding: 13px 8px; border: none; background: none;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 0.88rem;
+  color: var(--text-light); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+  transition: all 0.2s; font-weight: 500;
+}
+.main-tab.active { color: var(--pink-dark); border-bottom-color: var(--pink-dark); font-weight: 700; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== 行程頁 ===== */
+.itinerary-page { padding: 14px; }
+
+/* Flight card */
+.flight-row {
+  display: flex; gap: 10px; margin-bottom: 14px;
+}
+.flight-card {
+  flex: 1; background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px; overflow: hidden;
+}
+.flight-card.depart { border-top: 4px solid var(--blue); }
+.flight-card.return { border-top: 4px solid var(--pink-dark); }
+.flight-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.flight-card.depart .flight-label { color: var(--blue); }
+.flight-card.return .flight-label { color: var(--pink-dark); }
+.flight-num { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.flight-row-info { font-size: 0.76rem; color: var(--text-light); margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+.flight-row-info strong { color: var(--text); }
+
+/* Hotel */
+.hotel-section { margin-bottom: 14px; }
+.section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px; padding-left: 4px; }
+.hotel-list { display: flex; flex-direction: column; gap: 8px; }
+.hotel-card {
+  background: var(--card); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+}
+.hotel-date { font-size: 0.72rem; background: var(--gold-light); color: var(--gold); padding: 3px 8px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+.hotel-info { flex: 1; }
+.hotel-name { font-size: 0.88rem; font-weight: 700; }
+.hotel-loc { font-size: 0.74rem; color: var(--text-light); margin-top: 2px; }
+
+/* Day cards */
+.day-card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+}
+.day-header {
+  padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+  color: white; font-weight: 700;
+}
+.day-num { font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+.day-date { font-size: 0.78rem; opacity: 0.85; }
+.day-stops { padding: 6px 0; }
+.stop-row {
+  display: flex; align-items: center; padding: 9px 16px; gap: 10px;
+  border-bottom: 1px solid #faf4f4;
+}
+.stop-row:last-child { border-bottom: none; }
+.stop-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stop-name { font-size: 0.88rem; flex: 1; }
+.stop-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; flex-shrink: 0; }
+
+/* Day colors */
+.day1 { background: linear-gradient(135deg, #c97070, #e8a0a0); }
+.day2 { background: linear-gradient(135deg, #c9a84c, #e8c870); }
+.day3 { background: linear-gradient(135deg, #6a8fc4, #90b0d8); }
+.day4 { background: linear-gradient(135deg, #7aab8a, #9ac8aa); }
+.day5 { background: linear-gradient(135deg, #9a7ec8, #b8a0dc); }
+.dot1 { background: #c97070; }
+.dot2 { background: #c9a84c; }
+.dot3 { background: #6a8fc4; }
+.dot4 { background: #7aab8a; }
+.dot5 { background: #9a7ec8; }
+
+/* ===== 採購頁 ===== */
+.shop-page { padding: 0; }
+
+/* Sub tabs */
+.sub-tabs {
+  display: flex; overflow-x: auto; background: white;
+  border-bottom: 1px solid #f0e0e0; padding: 0 6px; gap: 2px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.sub-tabs::-webkit-scrollbar { display: none; }
+.sub-tab {
+  flex-shrink: 0; padding: 10px 12px; border: none; background: none;
+  font-family: 'Noto Sans TC', sans-serif; font-size: 0.78rem;
+  color: var(--text-light); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+  white-space: nowrap; transition: all 0.2s;
+}
+.sub-tab.active { color: var(--pink-dark); border-bottom-color: var(--pink-dark); font-weight: 700; }
+
+.sub-section { display: none; padding: 14px; }
+.sub-section.active { display: block; }
+
+.sec-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  padding: 12px 14px; border-radius: var(--radius); color: white;
+  font-weight: 700; font-size: 0.95rem;
+}
+.sec-header .emoji { font-size: 1.3rem; }
+
+.store-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+.store-name { padding: 11px 14px 6px; font-weight: 700; font-size: 0.92rem; }
+.store-addr { padding: 0 14px 8px; font-size: 0.73rem; color: var(--text-light); }
+.divider { height: 1px; background: #f5eded; margin: 0 14px; }
+
+.item-row {
+  display: flex; align-items: center; padding: 10px 14px; gap: 11px;
+  cursor: pointer; border-bottom: 1px solid #faf4f4; transition: background 0.15s;
+}
+.item-row:last-child { border-bottom: none; }
+.item-row.checked { opacity: 0.45; }
+.item-row.checked .item-name { text-decoration: line-through; }
+
+.chk {
+  width: 22px; height: 22px; border: 2px solid #ddd; border-radius: 6px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  background: white; transition: all 0.2s;
+}
+.chk.done { border-color: var(--green); background: var(--green); }
+.chk.done::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+
+.item-name { font-size: 0.88rem; flex: 1; line-height: 1.4; }
+.item-sub { font-size: 0.73rem; color: var(--text-light); margin-top: 2px; }
+.badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; flex-shrink: 0; }
+.bf { background:#fee2e2;color:#c0392b; }
+.bb { background:#fce7f3;color:#9d174d; }
+.bh { background:#e0e7ff;color:#3730a3; }
+.bs { background:#fef3c7;color:#92400e; }
+.bl { background:#d1fae5;color:#065f46; }
+
+.tip {
+  background: linear-gradient(135deg,#fdf4e0,#fef9ed);
+  border: 1px solid #f0d88a; border-radius: var(--radius);
+  padding: 12px 14px; margin-bottom: 12px;
+  font-size: 0.80rem; line-height: 1.7; color: #6b4c10;
+}
+.tip strong { color: #92400e; }
+
+.summary-bar {
+  display: flex; justify-content: space-around; background: var(--card);
+  padding: 14px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.sum-n { text-align: center; }
+.sum-n .n { font-size: 1.5rem; font-weight: 700; color: var(--pink-dark); }
+.sum-n .l { font-size: 0.70rem; color: var(--text-light); margin-top: 2px; }
+
+.clear-btn {
+  display: block; width: 100%; padding: 12px;
+  border: 2px solid #e0c0c0; background: white; border-radius: var(--radius);
+  color: var(--pink-dark); font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.86rem; font-weight: 600; cursor: pointer; margin-top: 12px;
+}
+
+.h-hakone { background: linear-gradient(135deg,#c97070,#e8a0a0); }
+.h-kamakura { background: linear-gradient(135deg,#6a8fc4,#a0c0e8); }
+.h-tokyo { background: linear-gradient(135deg,#c9a84c,#e8d07a); }
+.h-harajuku { background: linear-gradient(135deg,#9a7ec8,#c4a8e8); }
+.h-hair { background: linear-gradient(135deg,#7aab8a,#a8d4b8); }
+.h-beauty { background: linear-gradient(135deg,#e891a0,#f4c0c8); }
+.h-seven { background: linear-gradient(135deg,#e87820,#f4a860); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇯🇵 日本旅遊 2026</h1>
+  <p>6/01（一）→ 6/06（六）· 5晚6天</p>
+  <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  <div class="prog-text" id="pt">採購進度：0 / 0 項</div>
+</header>
+
+<!-- MAIN TABS -->
+<div class="main-tabs">
+  <button class="main-tab active" onclick="showPage('itinerary',this)">🗓️ 行程</button>
+  <button class="main-tab" onclick="showPage('shop',this)">🛍️ 採購清單</button>
+</div>
+
+<!-- ========== 行程頁 ========== -->
+<div class="page active" id="page-itinerary">
+  <div class="itinerary-page">
+
+    <!-- 航班 -->
+    <div class="section-title" style="margin-top:4px">✈️ 航班資訊</div>
+    <div class="flight-row">
+      <div class="flight-card depart">
+        <div class="flight-label">去程</div>
+        <div class="flight-num">IT 216</div>
+        <div class="flight-row-info">📅 <strong>6/01（一）</strong></div>
+        <div class="flight-row-info">🛫 <strong>00:10</strong> 桃園 T1</div>
+        <div class="flight-row-info">🛬 <strong>04:25</strong> 羽田 T3</div>
+        <div class="flight-row-info">💺 <strong>6F</strong> · 行李 20kg</div>
+      </div>
+      <div class="flight-card return">
+        <div class="flight-label">回程</div>
+        <div class="flight-num">IT 217</div>
+        <div class="flight-row-info">📅 <strong>6/06（六）</strong></div>
+        <div class="flight-row-info">🛫 <strong>05:25</strong> 羽田 T3</div>
+        <div class="flight-row-info">🛬 <strong>08:00</strong> 桃園 T1</div>
+        <div class="flight-row-info">💺 <strong>5A</strong> · 行李 30kg</div>
+      </div>
+    </div>
+
+    <!-- 住宿 -->
+    <div class="section-title">🏨 住宿安排</div>
+    <div class="hotel-list" style="margin-bottom:16px">
+      <div class="hotel-card">
+        <div class="hotel-date">6/1–6/2</div>
+        <div class="hotel-info">
+          <div class="hotel-name">WPU Hotel Hakone</div>
+          <div class="hotel-loc">📍 強羅，箱根</div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-date">6/2–6/3</div>
+        <div class="hotel-info">
+          <div class="hotel-name">Hotel Metropolitan Kamakura</div>
+          <div class="hotel-loc">📍 鎌倉</div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-date">6/3–6/5</div>
+        <div class="hotel-info">
+          <div class="hotel-name">WPU Hotel Shinjuku</div>
+          <div class="hotel-loc">📍 新宿，東京</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 每日行程 -->
+    <div class="section-title">📍 每日行程</div>
+
+    <!-- Day 1 -->
+    <div class="day-card">
+      <div class="day-header day1">
+        <div>
+          <div class="day-num">DAY 1</div>
+          <div class="day-date">6/01（週一）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">羽田 → 新宿 → 箱根</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">羽田機場抵達</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">04:25</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">新宿 放行李</div><span class="stop-tag" style="background:#fef3c7;color:#92400e">過境</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">大湧谷</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">桃源台港 → 元箱根港（海賊觀光船）</div><span class="stop-tag" style="background:#e0e7ff;color:#3730a3">交通</span></div>
+        <div class="stop-row"><div class="stop-dot dot1"></div><div class="stop-name">強羅 入住 WPU Hotel Hakone</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header day2">
+        <div>
+          <div class="day-num">DAY 2</div>
+          <div class="day-date">6/02（週二）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">箱根 → 鎌倉</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">強羅</div><span class="stop-tag" style="background:#fef3c7;color:#92400e">早晨</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根強羅公園</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根雕刻森林美術館</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">箱根湯本商店街 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot2"></div><div class="stop-name">鎌倉 入住 Hotel Metropolitan</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card">
+      <div class="day-header day3">
+        <div>
+          <div class="day-num">DAY 3</div>
+          <div class="day-date">6/03（週三）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">鎌倉 → 江之島 → 新宿</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">小町通商店街 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">鶴岡八幡宮</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">長谷（神奈川）</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">鎌倉高校前</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">江之島・江之島水族館</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot3"></div><div class="stop-name">新宿 入住 WPU Hotel Shinjuku</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">住宿</span></div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card">
+      <div class="day-header day4">
+        <div>
+          <div class="day-num">DAY 4</div>
+          <div class="day-date">6/04（週四）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">東京車站 → 皇居 → 池袋</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">東京車站 伴手禮掃貨 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">皇居</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">池袋</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">逛街</span></div>
+        <div class="stop-row"><div class="stop-dot dot4"></div><div class="stop-name">吉伊卡哇樂園（Chiikawa Park）</div><span class="stop-tag" style="background:#e0e7ff;color:#3730a3">限定</span></div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card">
+      <div class="day-header day5">
+        <div>
+          <div class="day-num">DAY 5</div>
+          <div class="day-date">6/05（週五）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">明治神宮 → 原宿 → 新宿</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">明治神宮</div><span class="stop-tag" style="background:#d1fae5;color:#065f46">景點</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">原宿表參道 🛍️</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">@cosme TOKYO（美妝）💄</div><span class="stop-tag" style="background:#fce7f3;color:#9d174d">美妝</span></div>
+        <div class="stop-row"><div class="stop-dot dot5"></div><div class="stop-name">新宿 最後採購</div><span class="stop-tag" style="background:#fee2e2;color:#c0392b">購物</span></div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card">
+      <div class="day-header" style="background:linear-gradient(135deg,#888,#aaa)">
+        <div>
+          <div class="day-num">DAY 6</div>
+          <div class="day-date">6/06（週六）</div>
+        </div>
+        <div style="font-size:0.82rem;opacity:0.9">羽田 → 桃園 返台</div>
+      </div>
+      <div class="day-stops">
+        <div class="stop-row"><div class="stop-dot" style="background:#888"></div><div class="stop-name">羽田機場出發 IT217</div><span class="stop-tag" style="background:#f3f4f6;color:#555">05:25</span></div>
+        <div class="stop-row"><div class="stop-dot" style="background:#888"></div><div class="stop-name">桃園機場抵達</div><span class="stop-tag" style="background:#f3f4f6;color:#555">08:00</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== 採購頁 ========== -->
+<div class="page" id="page-shop">
+
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub('sum',this)">📊 總覽</button>
+    <button class="sub-tab" onclick="showSub('hakone',this)">🏔️ 箱根</button>
+    <button class="sub-tab" onclick="showSub('kamakura',this)">⛩️ 鎌倉</button>
+    <button class="sub-tab" onclick="showSub('tokyo',this)">🚉 東京站</button>
+    <button class="sub-tab" onclick="showSub('harajuku',this)">🌸 原宿</button>
+    <button class="sub-tab" onclick="showSub('hair',this)">💇 京喚羽</button>
+    <button class="sub-tab" onclick="showSub('beauty',this)">💄 美妝</button>
+    <button class="sub-tab" onclick="showSub('seven',this)">🏪 7-11</button>
+  </div>
+
+  <!-- 總覽 -->
+  <div class="sub-section active" id="sub-sum">
+    <div class="summary-bar">
+      <div class="sum-n"><div class="n" id="s-total">0</div><div class="l">總項目</div></div>
+      <div class="sum-n"><div class="n" id="s-done" style="color:var(--green)">0</div><div class="l">已買</div></div>
+      <div class="sum-n"><div class="n" id="s-left" style="color:var(--gold)">0</div><div class="l">未買</div></div>
+    </div>
+    <div class="tip">
+      💡 <strong>購物小提醒</strong><br>
+      ✈️ 6/01 出發 → 6/06 返台<br>
+      🧳 箱根→鎌倉→東京站→原宿→池袋→新宿<br>
+      💴 購物滿 ¥5,000 記得退稅（帶護照）<br>
+      📦 京喚羽請事先用 IG 私訊髮廊確認庫存
+    </div>
+    <div class="tip" style="background:linear-gradient(135deg,#e8f4ec,#f4f9f5);border-color:#aed4b8;color:#2d6040">
+      🗓️ <strong>採購地點對應行程</strong><br>
+      第2天：箱根湯本商店街<br>
+      第3天：鎌倉小町通商店街<br>
+      第4天：東京車站 GRANSTA<br>
+      第5天：原宿表參道・@cosme
+    </div>
+    <button class="clear-btn" onclick="clearAll()">🗑️ 清除所有打勾</button>
+  </div>
+
+  <!-- 箱根 -->
+  <div class="sub-section" id="sub-hakone">
+    <div class="sec-header h-hakone"><span class="emoji">🏔️</span> 箱根湯本 伴手禮</div>
+    <div class="store-card">
+      <div class="store-name">🍡 菊川商店</div>
+      <div class="store-addr">📍 箱根町湯本706-17</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根溫泉饅頭</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍡 丸嶋本店</div>
+      <div class="store-addr">📍 箱根町湯本706-14</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根溫泉饅頭<div class="item-sub">老鋪・口感扎實</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🥐 Grande Rivière</div>
+      <div class="store-addr">📍 箱根町湯本704</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">箱根麵包脆餅</div><span class="badge bf">食物</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">☕ 箱根焙煎珈琲</div>
+      <div class="store-addr">📍 箱根町湯本702</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">咖啡牛奶霜淇淋<div class="item-sub">現吃・邊逛邊吃</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍜 蕎麥麵はつ花本店</div>
+      <div class="store-addr">📍 箱根町湯本635</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">天婦羅天蕎麵<div class="item-sub">百年老店・箱根必吃</div></div><span class="badge bf">用餐</span></div>
+    </div>
+  </div>
+
+  <!-- 鎌倉 -->
+  <div class="sub-section" id="sub-kamakura">
+    <div class="sec-header h-kamakura"><span class="emoji">⛩️</span> 鎌倉・小町通商店街</div>
+    <div class="store-card">
+      <div class="store-name">🥐 Giraffa咖哩麵包</div>
+      <div class="store-addr">📍 鎌倉市小町2-2-21</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">咖哩麵包<div class="item-sub">現炸排隊名物</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🪷 ともや大佛燒</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-6-8</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">紅豆口味（健康款）</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">卡士達口味（人氣款）</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">紫薯口味（金運款）</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🌭 腸詰屋</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-4-20</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">原味德國香腸（プレーン）</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🐿️ 鎌倉紅谷 八幡宮前本店</div>
+      <div class="store-addr">📍 鎌倉市雪之下1-12-4</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">松鼠核桃糕（クルミっ子）<div class="item-sub">鎌倉最強伴手禮</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🕊️ 豐島屋</div>
+      <div class="store-addr">📍 鎌倉市小町2-11-19</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">鴿子餅乾（鳩サブレー）</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍰 鎌倉五郎</div>
+      <div class="store-addr">📍 鎌倉市小町2-9-2</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">奶油夾心餅<div class="item-sub">抹茶・紅豆・花生・芝麻</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍛 Caraway咖哩飯</div>
+      <div class="store-addr">📍 鎌倉市小町2-12-20</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">干貝咖哩</div><span class="badge bf">用餐</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">牛肉咖哩</div><span class="badge bf">用餐</span></div>
+    </div>
+  </div>
+
+  <!-- 東京站 -->
+  <div class="sub-section" id="sub-tokyo">
+    <div class="sec-header h-tokyo"><span class="emoji">🚉</span> 東京車站伴手禮</div>
+    <div class="tip">💡 大多在 <strong>GRANSTA B1</strong>（改札內）或 <strong>Tokyo Gift Palette</strong>（八重洲北口外）可一次掃完！</div>
+    <div class="store-card">
+      <div class="store-name">🧈 PRESS BUTTER SAND</div>
+      <div class="store-addr">📍 JR東京站南通路 / 大丸地下1樓</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">奶油沙布列夾心餅<div class="item-sub">東京站限定款</div></div><span class="badge bl">限定</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍫 THE CHOCOLATE SAND TOKYO</div>
+      <div class="store-addr">📍 GRANSTA B1F</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">巧克力夾心沙布列</div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🌹 TOKYO TULIP ROSE</div>
+      <div class="store-addr">📍 改札內1F 八重洲中央通路</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">鬱金香玫瑰餅乾<div class="item-sub">包裝精美・送禮首選</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🍮 Brulee Merize</div>
+      <div class="store-addr">📍 Tokyo Gift Palette 八重洲北口外</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">焦糖布丁</div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🧀 LeTAO 小樽洋菓子鋪</div>
+      <div class="store-addr">📍 Tokyo Gift Palette</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">雙層起司蛋糕<div class="item-sub">北海道名物・冷藏版</div></div><span class="badge bs">伴手禮</span></div>
+    </div>
+  </div>
+
+  <!-- 原宿 -->
+  <div class="sub-section" id="sub-harajuku">
+    <div class="sec-header h-harajuku"><span class="emoji">🌸</span> 原宿・表參道</div>
+    <div class="store-card">
+      <div class="store-name">🍩 I'm donut?</div>
+      <div class="store-addr">📍 東京Metro副都心線3號出口</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">生甜甜圈<div class="item-sub">超人氣・建議一開門就排隊</div></div><span class="badge bf">現吃</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🐾 LAFORET原宿 B1F</div>
+      <div class="store-addr">📍 1-11-6 Jingumae, Shibuya</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">CHIIKAWA BAKERY POP UP<div class="item-sub">吉伊卡哇麵包・限定快閃！</div></div><span class="badge bl">限定</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Hare（1F 服飾）</div><span class="badge bs">逛街</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Randa（1.5F 鞋）</div><span class="badge bs">逛街</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">merry jenny / MAJESTIC LEGON</div><span class="badge bs">逛街</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">⚡ 哈利波特旗艦店</div>
+      <div class="store-addr">📍 6-31-17 Jingumae（明治神宮站前）</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">哈利波特日本限定周邊</div><span class="badge bl">限定</span></div>
+    </div>
+  </div>
+
+  <!-- 京喚羽 -->
+  <div class="sub-section" id="sub-hair">
+    <div class="sec-header h-hair"><span class="emoji">💇</span> 京喚羽 TOKIO IE</div>
+    <div class="tip">
+      💡 <strong>只能在授權髮廊購買</strong>，無法在藥妝店買到。<br>
+      出發前上官網查詢新宿・表參道附近髮廊，用 IG 私訊確認庫存！<br><br>
+      💴 日本價格比台灣便宜約一半！台灣 $6,300 → 日本約 ¥13,800
+    </div>
+    <div class="store-card">
+      <div class="store-name">✨ 居家洗護系列</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">喚羽淨露洗髮精 400ml<div class="item-sub">氨基酸・約 ¥4,840</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">喚羽凝脂護髮素 400ml<div class="item-sub">輕盈滋潤・約 ¥5,082</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">金喚羽京澤精華 100ml<div class="item-sub">髮油・超強吸收・約 ¥3,872</div></div><span class="badge bh">護髮</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">白金系列護髮膜 200ml<div class="item-sub">最高修護・富勒烯成分</div></div><span class="badge bh">護髮</span></div>
+    </div>
+  </div>
+
+  <!-- 美妝 -->
+  <div class="sub-section" id="sub-beauty">
+    <div class="sec-header h-beauty"><span class="emoji">💄</span> @cosme 美妝保養</div>
+    <div class="tip">💡 <strong>@cosme TOKYO</strong> 在原宿・神宮前1-14-27，第5天順路去！</div>
+    <div class="store-card">
+      <div class="store-name">🌿 資生堂日本限定</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ELIXIR 怡麗絲爾系列<div class="item-sub">日本限定・抗老保濕</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ANESSA 安耐曬<div class="item-sub">日本國內款・防曬力更強</div></div><span class="badge bb">防曬</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">MAQuillAGE 心機彩妝<div class="item-sub">日本限定色</div></div><span class="badge bb">彩妝</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🏆 2026必買排行</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">CEZANNE 藍色提亮液<div class="item-sub">修飾暗沉・SPF19・約 ¥700</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">KATE 怪獸級持色唇膏<div class="item-sub">日本限定新色・約 ¥1,400</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Excel 四色眼影盤<div class="item-sub">台灣沒有的限定新色</div></div><span class="badge bb">彩妝</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">Biore 含水防曬水凝乳<div class="item-sub">妝前隔離・約 ¥878</div></div><span class="badge bb">防曬</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">QUALITY 1st Derma Laser 面膜<div class="item-sub">7片入・約 ¥700</div></div><span class="badge bb">保養</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">KOSE 酒粕亮白面膜<div class="item-sub">保濕亮白</div></div><span class="badge bb">保養</span></div>
+    </div>
+  </div>
+
+  <!-- 7-11 -->
+  <div class="sub-section" id="sub-seven">
+    <div class="sec-header h-seven"><span class="emoji">🏪</span> 7-ELEVEN × 砂糖樹</div>
+    <div class="store-card">
+      <div class="store-name">🌲 砂糖樹 限定甜點</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 瑞士捲<div class="item-sub">經典款・奶油夾心</div></div><span class="badge bl">必買</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 布丁<div class="item-sub">滑嫩・超人氣</div></div><span class="badge bl">必買</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 抹茶系列（季節限定）</div><span class="badge bl">限定</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">砂糖樹 草莓系列（季節限定）</div><span class="badge bl">限定</span></div>
+    </div>
+    <div class="store-card">
+      <div class="store-name">🛒 7-11 其他必掃</div>
+      <div class="divider"></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">金の食パン 黃金生吐司<div class="item-sub">早餐必買</div></div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">ホットスナック 炸雞</div><span class="badge bf">現吃</span></div>
+      <div class="item-row" onclick="toggle(this)"><div class="chk"></div><div class="item-name">日本限定飲料</div><span class="badge bf">現喝</span></div>
+    </div>
+  </div>
+
+</div><!-- end shop page -->
+
+<script>
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showSub(name, btn) {
+  document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sub-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggle(row) {
+  const cb = row.querySelector('.chk');
+  const done = cb.classList.contains('done');
+  if (done) { cb.classList.remove('done'); row.classList.remove('checked'); }
+  else { cb.classList.add('done'); row.classList.add('checked'); }
+  updateProgress(); save();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.item-row').length;
+  const done = document.querySelectorAll('.item-row.checked').length;
+  const pct = all > 0 ? Math.round(done / all * 100) : 0;
+  document.getElementById('pf').style.width = pct + '%';
+  document.getElementById('pt').textContent = `採購進度：${done} / ${all} 項（${pct}%）`;
+  document.getElementById('s-total').textContent = all;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-left').textContent = all - done;
+}
+
+function clearAll() {
+  if (!confirm('確定清除所有打勾？')) return;
+  document.querySelectorAll('.item-row').forEach(r => {
+    r.classList.remove('checked');
+    r.querySelector('.chk').classList.remove('done');
+  });
+  try { localStorage.removeItem('jp2026'); } catch(e){}
+  updateProgress();
+}
+
+function save() {
+  const rows = document.querySelectorAll('.item-row');
+  const state = Array.from(rows).map(r => r.classList.contains('checked'));
+  try { localStorage.setItem('jp2026', JSON.stringify(state)); } catch(e){}
+}
+
+function load() {
+  try {
+    const saved = localStorage.getItem('jp2026');
+    if (!saved) return;
+    const state = JSON.parse(saved);
+    document.querySelectorAll('.item-row').forEach((r, i) => {
+      if (state[i]) { r.classList.add('checked'); r.querySelector('.chk').classList.add('done'); }
+    });
+  } catch(e){}
+  updateProgress();
+}
+load();
+</script>
+</body>
+</html>
